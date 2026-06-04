@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "Post": {
+      "title": "BlogPost",
+      "description": "A blog post or video template kit",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "category": { "type": "string" },
+        "summary": { "type": "string" },
+        "content": { "type": "string" },
+        "youtubeUrl": { "type": "string" },
+        "bannerImage": { "type": "string" },
+        "createdAt": { "type": "integer" },
+        "updatedAt": { "type": "integer" },
+        "views": { "type": "integer" },
+        "likes": { "type": "integer" },
+        "isYoutubeTemplate": { "type": "boolean" },
+        "prompts": { "type": "array" },
+        "downloadableAssets": { "type": "array" },
+        "websiteLinks": { "type": "array" },
+        "adPositions": { "type": "object" },
+        "updated_at_server": { "type": "string" }
+      },
+      "required": ["id", "title", "slug", "category", "summary", "content", "createdAt", "updatedAt", "views", "likes", "isYoutubeTemplate"]
+    },
+    "AdPlacement": {
+      "title": "AdPlacementConfig",
+      "description": "A configuration for a dynamic ad placement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "enabled": { "type": "boolean" }
+      },
+      "required": ["id", "name", "code", "enabled"]
+    }
+  },
+  "firestore": {
+    "/posts/{postId}": {
+      "schema": "Post",
+      "description": "Collection of creators publication logs"
+    },
+    "/ad_placements/{placementId}": {
+      "schema": "AdPlacement",
+      "description": "Collection of global ad code injection settings"
+    }
+  }
+}

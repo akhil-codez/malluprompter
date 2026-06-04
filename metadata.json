@@ -1,0 +1,6 @@
+{
+  "name": "Mallu Prompter YouTube Blog",
+  "description": "Minimalist blogging platform for Mallu Prompter YouTube channel. Share AI prompts with quick-copy, downloadable developer tools, website links, and integrated advertisement placements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

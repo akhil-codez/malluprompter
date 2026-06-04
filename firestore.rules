@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    match /posts/{postId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /ad_placements/{placementId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    match /deleted_posts/{deletedId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
